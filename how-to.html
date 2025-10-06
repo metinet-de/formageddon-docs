@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="How to use Formageddon - Step-by-step guide for AI-powered form autofill">
+    <title>How to Use Formageddon - Setup & Usage Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #4a90e2;
+            --secondary-color: #2c3e50;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --text-color: #333;
+            --bg-color: #f8f9fa;
+            --white: #ffffff;
+            --border-color: #e1e4e8;
+            --code-bg: #f6f8fa;
+            --link-color: #0366d6;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .nav {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .nav a {
+            color: var(--link-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav a:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        .content {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 3rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            color: var(--secondary-color);
+            font-size: 2rem;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        h2:first-child {
+            margin-top: 0;
+        }
+
+        h3 {
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        h4 {
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        ul, ol {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .step-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .step-box h3 {
+            color: var(--white);
+            margin-top: 0;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .step-number {
+            background: rgba(255,255,255,0.3);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .info-box {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+
+        .success-box {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+
+        .danger-box {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+
+        code {
+            background: var(--code-bg);
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            color: #e83e8c;
+        }
+
+        pre {
+            background: var(--code-bg);
+            padding: 1rem;
+            border-radius: 4px;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            color: var(--text-color);
+        }
+
+        .screenshot {
+            width: 100%;
+            max-width: 800px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .toc {
+            background: var(--code-bg);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .toc h3 {
+            margin-top: 0;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+
+        .toc ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .toc li {
+            margin-bottom: 0.8rem;
+        }
+
+        .toc a {
+            color: var(--link-color);
+            text-decoration: none;
+            font-size: 1.1rem;
+        }
+
+        .toc a:hover {
+            text-decoration: underline;
+        }
+
+        .emoji {
+            font-size: 1.5rem;
+            margin-right: 0.5rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .feature-card {
+            background: var(--white);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .feature-card h4 {
+            margin-top: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: #6c757d;
+            border-top: 1px solid var(--border-color);
+            margin-top: 3rem;
+        }
+
+        .footer a {
+            color: var(--link-color);
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .content {
+                padding: 1.5rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .nav ul {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>🚀 How to Use Formageddon</h1>
+        <p>Your Complete Guide to AI-Powered Form Autofill</p>
+    </header>
+
+    <div class="container">
+        <nav class="nav">
+            <ul>
+                <li><a href="index.html">Privacy Policy</a></li>
+                <li><a href="how-to.html">How to Use</a></li>
+                <li><a href="test.html">Test Form</a></li>
+                <li><a href="https://github.com/metinet-de/formageddon">GitHub</a></li>
+                <li><a href="mailto:info@metinet.de">Support</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <!-- Table of Contents -->
+            <div class="toc">
+                <h3>📋 Table of Contents</h3>
+                <ul>
+                    <li><a href="#installation">1. Installation</a></li>
+                    <li><a href="#setup">2. Initial Setup</a></li>
+                    <li><a href="#basic-usage">3. Basic Usage</a></li>
+                    <li><a href="#advanced">4. Advanced Features</a></li>
+                    <li><a href="#troubleshooting">5. Troubleshooting</a></li>
+                    <li><a href="#faq">6. FAQ</a></li>
+                </ul>
+            </div>
+
+            <!-- Introduction -->
+            <h2 id="intro">Welcome to Formageddon! 👋</h2>
+            <p>Formageddon is an AI-powered Chrome extension that automatically fills web forms with realistic, context-aware data using OpenAI's GPT models. This guide will help you get started in minutes!</p>
+
+            <div class="success-box">
+                <p><strong>✨ Perfect for:</strong></p>
+                <ul>
+                    <li>🧑‍💻 Developers testing forms</li>
+                    <li>🧪 QA engineers</li>
+                    <li>📊 Demo data generation</li>
+                    <li>⚡ Anyone filling repetitive forms</li>
+                </ul>
+            </div>
+
+            <!-- Installation -->
+            <div class="step-box" id="installation">
+                <h3><span class="step-number">1</span> Installation</h3>
+            </div>
+
+            <h3>📥 From Chrome Web Store</h3>
+            <ol>
+                <li>Visit the <a href="https://chrome.google.com/webstore" target="_blank">Chrome Web Store</a></li>
+                <li>Search for <strong>"Formageddon"</strong></li>
+                <li>Click <strong>"Add to Chrome"</strong></li>
+                <li>Confirm by clicking <strong>"Add extension"</strong></li>
+                <li>You'll see the Formageddon icon in your toolbar 🎉</li>
+            </ol>
+
+            <div class="info-box">
+                <p><strong>💡 First-Time Users:</strong> After installation, a welcome page will open automatically to guide you through the initial setup.</p>
+            </div>
+
+            <!-- Setup -->
+            <div class="step-box" id="setup">
+                <h3><span class="step-number">2</span> Initial Setup</h3>
+            </div>
+
+            <h3>🔑 Get Your OpenAI API Key</h3>
+            <p>Formageddon uses OpenAI's API, so you'll need your own API key:</p>
+
+            <ol>
+                <li>Go to <a href="https://platform.openai.com/api-keys" target="_blank">OpenAI API Keys</a></li>
+                <li>Sign in or create an account</li>
+                <li>Click <strong>"Create new secret key"</strong></li>
+                <li>Give it a name (e.g., "Formageddon")</li>
+                <li>Copy the key (it starts with <code>sk-...</code>)</li>
+            </ol>
+
+            <div class="warning-box">
+                <p><strong>⚠️ Important:</strong></p>
+                <ul>
+                    <li>Keep your API key secret - never share it publicly</li>
+                    <li>You'll be billed by OpenAI based on usage (typically pennies per form)</li>
+                    <li>Set up billing at <a href="https://platform.openai.com/account/billing" target="_blank">OpenAI Billing</a></li>
+                </ul>
+            </div>
+
+            <h3>⚙️ Configure Formageddon</h3>
+            <ol>
+                <li>Click the Formageddon icon in your toolbar</li>
+                <li>Paste your OpenAI API key in the <strong>"API Key"</strong> field</li>
+                <li>Click <strong>"Save Settings"</strong></li>
+                <li>Optionally, click <strong>"Test API Key"</strong> to verify it works</li>
+            </ol>
+
+            <div class="success-box">
+                <p><strong>✅ You're all set!</strong> Your API key is stored securely in your browser (encrypted by Chrome).</p>
+            </div>
+
+            <!-- Basic Usage -->
+            <div class="step-box" id="basic-usage">
+                <h3><span class="step-number">3</span> Basic Usage</h3>
+            </div>
+
+            <h3>🎯 Two Ways to Autofill</h3>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="emoji">📝</div>
+                    <h4>Single Field</h4>
+                    <p>Fill one field at a time with precision</p>
+                </div>
+                <div class="feature-card">
+                    <div class="emoji">📋</div>
+                    <h4>Whole Form</h4>
+                    <p>Fill entire forms in one click</p>
+                </div>
+            </div>
+
+            <h3>Option 1: Single Field Autofill</h3>
+            <ol>
+                <li>Navigate to any webpage with a form</li>
+                <li><strong>Right-click</strong> on any input field</li>
+                <li>Select <strong>"AutoFill this field"</strong> from the context menu</li>
+                <li>Wait a moment while AI generates appropriate content</li>
+                <li>The field will be filled automatically! ✨</li>
+            </ol>
+
+            <div class="info-box">
+                <p><strong>💡 Smart Context Detection:</strong> Formageddon analyzes the field label, placeholder, surrounding text, and even other filled fields to generate perfect content!</p>
+            </div>
+
+            <h3>Option 2: Whole Form Autofill</h3>
+            <ol>
+                <li>Navigate to any webpage with a form</li>
+                <li><strong>Right-click</strong> anywhere on the page (not on a specific field)</li>
+                <li>Select <strong>"Fill entire form"</strong> from the context menu</li>
+                <li>Watch as all form fields are filled intelligently! 🎉</li>
+            </ol>
+
+            <div class="success-box">
+                <p><strong>✨ Pro Tip:</strong> Whole form autofill is more efficient (1 API call) and maintains better context between fields!</p>
+            </div>
+
+            <h3>🔄 What Gets Filled?</h3>
+            <p>Formageddon intelligently fills:</p>
+            <ul>
+                <li>✅ Text inputs (names, emails, addresses, etc.)</li>
+                <li>✅ Text areas (comments, descriptions, messages)</li>
+                <li>✅ Number inputs (phone, age, quantity)</li>
+                <li>✅ Email inputs (realistic email addresses)</li>
+                <li>✅ URL inputs (valid website addresses)</li>
+                <li>✅ Date inputs (appropriate dates)</li>
+                <li>✅ Select dropdowns (picks appropriate option)</li>
+                <li>✅ Radio buttons (selects best option)</li>
+                <li>✅ Checkboxes (checks if required)</li>
+            </ul>
+
+            <!-- Advanced Features -->
+            <div class="step-box" id="advanced">
+                <h3><span class="step-number">4</span> Advanced Features</h3>
+            </div>
+
+            <h3>🎛️ Model Selection</h3>
+            <p>Choose the AI model that fits your needs:</p>
+
+            <ul>
+                <li><strong>GPT-4o</strong> - Fastest, most efficient (recommended for most users)</li>
+                <li><strong>GPT-4o-mini</strong> - Even faster and cheaper</li>
+                <li><strong>GPT-4 Turbo</strong> - Most capable, slightly slower</li>
+                <li><strong>GPT-3.5 Turbo</strong> - Budget option, still very good</li>
+            </ul>
+
+            <div class="info-box">
+                <p><strong>💡 Recommendation:</strong> Start with <strong>GPT-4o-mini</strong> - it's fast, cheap, and works great for most forms!</p>
+            </div>
+
+            <h3>🌡️ Temperature Control</h3>
+            <p>Adjust creativity of generated content:</p>
+            <ul>
+                <li><strong>0.0 - 0.3</strong> - Deterministic, consistent results</li>
+                <li><strong>0.4 - 0.7</strong> - Balanced (default: 0.7)</li>
+                <li><strong>0.8 - 1.0</strong> - Creative, varied results</li>
+            </ul>
+
+            <h3>📏 Max Tokens</h3>
+            <p>Control response length (default: 150 tokens ≈ 100 words):</p>
+            <ul>
+                <li><strong>50-100</strong> - Short fields (names, emails)</li>
+                <li><strong>100-200</strong> - Medium fields (addresses, descriptions)</li>
+                <li><strong>200-500</strong> - Long text areas (comments, essays)</li>
+            </ul>
+
+            <h3>🔄 Ignore Existing Input</h3>
+            <p>Two modes:</p>
+            <ul>
+                <li><strong>Unchecked (default):</strong> Preserves existing field values, only fills empty fields</li>
+                <li><strong>Checked:</strong> Overwrites all fields with fresh data</li>
+            </ul>
+
+            <h3>⚡ Rate Limiting</h3>
+            <div class="warning-box">
+                <p><strong>Built-in Protection:</strong> Formageddon limits you to <strong>20 requests per minute</strong> to prevent accidental API abuse and protect your wallet!</p>
+            </div>
+
+            <!-- Troubleshooting -->
+            <div class="step-box" id="troubleshooting">
+                <h3><span class="step-number">5</span> Troubleshooting</h3>
+            </div>
+
+            <h3>❌ Common Issues & Solutions</h3>
+
+            <h4>Problem: "Invalid API Key" error</h4>
+            <div class="danger-box">
+                <p><strong>Solutions:</strong></p>
+                <ul>
+                    <li>Make sure your API key starts with <code>sk-</code></li>
+                    <li>Verify you copied the entire key (no spaces)</li>
+                    <li>Check if your OpenAI account has billing enabled</li>
+                    <li>Try generating a new API key</li>
+                </ul>
+            </div>
+
+            <h4>Problem: "Rate limit exceeded"</h4>
+            <div class="warning-box">
+                <p><strong>Solutions:</strong></p>
+                <ul>
+                    <li>Wait 1 minute before trying again</li>
+                    <li>You've hit the 20 requests/minute limit</li>
+                    <li>This is a safety feature to protect your API costs</li>
+                </ul>
+            </div>
+
+            <h4>Problem: "Request timeout"</h4>
+            <div class="info-box">
+                <p><strong>Solutions:</strong></p>
+                <ul>
+                    <li>Check your internet connection</li>
+                    <li>OpenAI API might be slow or down - try again in a moment</li>
+                    <li>Try a faster model (GPT-4o-mini)</li>
+                </ul>
+            </div>
+
+            <h4>Problem: Fields not filling correctly</h4>
+            <div class="info-box">
+                <p><strong>Solutions:</strong></p>
+                <ul>
+                    <li>Try increasing Max Tokens in settings</li>
+                    <li>Check if the field type is supported</li>
+                    <li>Some fields might have JavaScript validation - fill manually if needed</li>
+                    <li>Refresh the page and try again</li>
+                </ul>
+            </div>
+
+            <h4>Problem: Context menu not appearing</h4>
+            <div class="info-box">
+                <p><strong>Solutions:</strong></p>
+                <ul>
+                    <li>Reload the page (Ctrl/Cmd + R)</li>
+                    <li>Check if extension is enabled in chrome://extensions/</li>
+                    <li>Try reinstalling the extension</li>
+                </ul>
+            </div>
+
+            <!-- FAQ -->
+            <div class="step-box" id="faq">
+                <h3><span class="step-number">6</span> Frequently Asked Questions</h3>
+            </div>
+
+            <h4>💰 How much does it cost?</h4>
+            <p><strong>The extension is FREE</strong>, but you pay OpenAI for API usage:</p>
+            <ul>
+                <li>GPT-4o-mini: ~$0.001 per form (very cheap!)</li>
+                <li>GPT-4o: ~$0.01 per form</li>
+                <li>GPT-4: ~$0.03 per form</li>
+            </ul>
+            <p>Most users spend less than $1/month!</p>
+
+            <h4>🔒 Is my data safe?</h4>
+            <p><strong>Yes!</strong></p>
+            <ul>
+                <li>✅ Your API key is stored locally (encrypted)</li>
+                <li>✅ We don't collect or store any data</li>
+                <li>✅ Form data goes directly from your browser to OpenAI</li>
+                <li>✅ No tracking, no analytics, no ads</li>
+            </ul>
+            <p>Read our <a href="index.html">Privacy Policy</a> for details.</p>
+
+            <h4>🌍 What about GDPR?</h4>
+            <p>We're GDPR compliant:</p>
+            <ul>
+                <li>No personal data collection by us</li>
+                <li>OpenAI is GDPR compliant</li>
+                <li>You control all your data</li>
+                <li>Delete anytime by uninstalling</li>
+            </ul>
+
+            <h4>📱 Does it work on mobile?</h4>
+            <p>No, Formageddon is a <strong>Chrome Extension</strong> for desktop browsers only. It works on:</p>
+            <ul>
+                <li>✅ Chrome (Windows, Mac, Linux)</li>
+                <li>✅ Chromium-based browsers (Edge, Brave, Opera)</li>
+                <li>❌ Mobile browsers (not supported)</li>
+            </ul>
+
+            <h4>🔄 Can I use it offline?</h4>
+            <p>No, Formageddon requires an internet connection to communicate with OpenAI's API.</p>
+
+            <h4>🎨 Can I customize the generated content?</h4>
+            <p>Yes! Adjust these settings in the popup:</p>
+            <ul>
+                <li>Model selection (affects quality and style)</li>
+                <li>Temperature (affects creativity)</li>
+                <li>Max tokens (affects length)</li>
+            </ul>
+
+            <h4>🐛 I found a bug! How do I report it?</h4>
+            <p>We appreciate bug reports! Please:</p>
+            <ul>
+                <li>📧 Email: <a href="mailto:info@metinet.de">info@metinet.de</a></li>
+                <li>🐛 GitHub Issues: <a href="https://github.com/metinet-de/formageddon/issues" target="_blank">Report an Issue</a></li>
+            </ul>
+
+            <h4>💡 Can I request features?</h4>
+            <p>Absolutely! We love feature requests:</p>
+            <ul>
+                <li>Open an issue on <a href="https://github.com/metinet-de/formageddon/issues" target="_blank">GitHub</a></li>
+                <li>Email us at <a href="mailto:info@metinet.de">info@metinet.de</a></li>
+            </ul>
+
+            <h4>🔓 Is it open source?</h4>
+            <p>The code is available on request. Contact us at <a href="mailto:info@metinet.de">info@metinet.de</a> if you're interested in contributing!</p>
+
+            <!-- Tips & Tricks -->
+            <h2>💡 Tips & Tricks</h2>
+
+            <div class="success-box">
+                <h4>🚀 Power User Tips:</h4>
+                <ul>
+                    <li><strong>Use Whole Form Autofill</strong> - It's faster and cheaper (1 API call instead of many)</li>
+                    <li><strong>Start with GPT-4o-mini</strong> - Great quality, very cheap</li>
+                    <li><strong>Lower temperature for forms</strong> - Use 0.5-0.7 for consistent, realistic data</li>
+                    <li><strong>Check required fields</strong> - Formageddon always fills required fields first</li>
+                    <li><strong>Review before submitting</strong> - Always check generated data before submitting forms</li>
+                    <li><strong>Set billing limits</strong> - Set a monthly limit in your OpenAI account to control costs</li>
+                </ul>
+            </div>
+
+            <div class="warning-box">
+                <h4>⚠️ Best Practices:</h4>
+                <ul>
+                    <li>Don't use for production/real submissions (test data only!)</li>
+                    <li>Review generated content before submitting</li>
+                    <li>Keep your API key secret</li>
+                    <li>Monitor your OpenAI usage/costs</li>
+                    <li>Use the extension responsibly</li>
+                </ul>
+            </div>
+
+            <!-- Support -->
+            <h2>🆘 Need More Help?</h2>
+
+            <div class="info-box">
+                <p><strong>We're here to help!</strong></p>
+                <ul>
+                    <li>📧 Email: <a href="mailto:info@metinet.de">info@metinet.de</a></li>
+                    <li>🐛 Bug Reports: <a href="https://github.com/metinet-de/formageddon/issues" target="_blank">GitHub Issues</a></li>
+                    <li>🔒 Privacy: <a href="index.html">Privacy Policy</a></li>
+                    <li>💬 General Questions: <a href="mailto:info@metinet.de">info@metinet.de</a></li>
+                </ul>
+                <p><strong>Response Time:</strong> We typically respond within 1-2 business days.</p>
+            </div>
+
+            <!-- Getting Started Checklist -->
+            <h2>✅ Quick Start Checklist</h2>
+
+            <div class="success-box">
+                <p><strong>Ready to go? Make sure you've completed:</strong></p>
+                <ul>
+                    <li>☑️ Installed Formageddon from Chrome Web Store</li>
+                    <li>☑️ Created OpenAI account and got API key</li>
+                    <li>☑️ Set up billing in OpenAI account</li>
+                    <li>☑️ Saved API key in Formageddon popup</li>
+                    <li>☑️ Tested with "Test API Key" button</li>
+                    <li>☑️ Tried autofilling a form field</li>
+                    <li>☑️ Read the Privacy Policy</li>
+                </ul>
+                <p><strong>✨ You're all set! Happy autofilling!</strong></p>
+            </div>
+
+        </div>
+
+        <footer class="footer">
+            <p>&copy; 2025 Formageddon by <a href="https://github.com/metinet-de" target="_blank">metinet-de</a></p>
+            <p>Made with ❤️ in Berlin | <a href="index.html">Privacy Policy</a> | <a href="mailto:info@metinet.de">Contact</a></p>
+        </footer>
+    </div>
+</body>
+</html>

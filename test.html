@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Test Formageddon - Try our AI-powered form autofill on this demo form">
+    <title>Test Formageddon - Demo Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #4a90e2;
+            --secondary-color: #2c3e50;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --text-color: #333;
+            --bg-color: #f8f9fa;
+            --white: #ffffff;
+            --border-color: #e1e4e8;
+            --code-bg: #f6f8fa;
+            --link-color: #0366d6;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--white);
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .nav {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .nav a {
+            color: var(--link-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav a:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        .content {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 3rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .info-box h3 {
+            margin-top: 0;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-box ul {
+            margin-left: 1.5rem;
+        }
+
+        .info-box li {
+            margin-bottom: 0.5rem;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 4px;
+        }
+
+        .success-box {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 4px;
+        }
+
+        h2 {
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        h2:first-child {
+            margin-top: 0;
+        }
+
+        .form-section {
+            background: var(--white);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .form-section h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--secondary-color);
+        }
+
+        label.required::after {
+            content: " *";
+            color: #dc3545;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="url"],
+        input[type="number"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .radio-group label,
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            font-weight: normal;
+        }
+
+        .radio-group input[type="radio"],
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin-right: 0.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--white);
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .reset-button {
+            background: #6c757d;
+            margin-left: 1rem;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: #6c757d;
+            border-top: 1px solid var(--border-color);
+            margin-top: 3rem;
+        }
+
+        .footer a {
+            color: var(--link-color);
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .content {
+                padding: 1.5rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .reset-button {
+                margin-left: 0;
+                margin-top: 0.5rem;
+            }
+        }
+
+        .demo-badge {
+            background: var(--warning-color);
+            color: var(--text-color);
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>🧪 Test Formageddon</h1>
+        <p>Try our AI-powered form autofill on this demo form</p>
+        <p style="margin-top: 0.5rem;"><span class="demo-badge">DEMO FORM - NO DATA SAVED</span></p>
+    </header>
+
+    <div class="container">
+        <nav class="nav">
+            <ul>
+                <li><a href="index.html">Privacy Policy</a></li>
+                <li><a href="how-to.html">How to Use</a></li>
+                <li><a href="test.html">Test Form</a></li>
+                <li><a href="https://github.com/metinet-de/formageddon">GitHub</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <div class="info-box">
+                <h3>🚀 How to Test Formageddon</h3>
+                <ul>
+                    <li><strong>1.</strong> Make sure you have Formageddon installed and configured with your OpenAI API key</li>
+                    <li><strong>2.</strong> Right-click on any field below → Select <strong>"AutoFill this field"</strong></li>
+                    <li><strong>3.</strong> Or right-click anywhere → Select <strong>"Fill entire form"</strong></li>
+                    <li><strong>4.</strong> Watch the AI fill the form with realistic, context-aware data!</li>
+                </ul>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>⚠️ This is a demo form</strong></p>
+                <p>No data will be saved or submitted. This form is purely for testing Formageddon's capabilities. Feel free to experiment!</p>
+            </div>
+
+            <!-- Personal Information Section -->
+            <form id="demoForm" onsubmit="return false;">
+                <div class="form-section">
+                    <h3>📋 Personal Information</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName" class="required">First Name</label>
+                            <input type="text" id="firstName" name="firstName" placeholder="Enter your first name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="lastName" class="required">Last Name</label>
+                            <input type="text" id="lastName" name="lastName" placeholder="Enter your last name" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="required">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+1 (555) 123-4567">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="birthdate">Date of Birth</label>
+                            <input type="date" id="birthdate" name="birthdate">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Address Section -->
+                <div class="form-section">
+                    <h3>🏠 Address Information</h3>
+                    
+                    <div class="form-group">
+                        <label for="street">Street Address</label>
+                        <input type="text" id="street" name="street" placeholder="123 Main Street">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city">City</label>
+                            <input type="text" id="city" name="city" placeholder="San Francisco">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="state">State/Province</label>
+                            <select id="state" name="state">
+                                <option value="">Select a state...</option>
+                                <option value="AL">Alabama</option>
+                                <option value="CA">California</option>
+                                <option value="FL">Florida</option>
+                                <option value="NY">New York</option>
+                                <option value="TX">Texas</option>
+                                <option value="WA">Washington</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="zip">ZIP/Postal Code</label>
+                            <input type="text" id="zip" name="zip" placeholder="12345">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="country">Country</label>
+                            <select id="country" name="country">
+                                <option value="">Select a country...</option>
+                                <option value="US">United States</option>
+                                <option value="CA">Canada</option>
+                                <option value="UK">United Kingdom</option>
+                                <option value="DE">Germany</option>
+                                <option value="FR">France</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Professional Information -->
+                <div class="form-section">
+                    <h3>💼 Professional Information</h3>
+                    
+                    <div class="form-group">
+                        <label for="company">Company Name</label>
+                        <input type="text" id="company" name="company" placeholder="Acme Corporation">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="jobTitle">Job Title</label>
+                            <input type="text" id="jobTitle" name="jobTitle" placeholder="Software Engineer">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="experience">Years of Experience</label>
+                            <input type="number" id="experience" name="experience" placeholder="5" min="0" max="50">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="website">Website/Portfolio</label>
+                        <input type="url" id="website" name="website" placeholder="https://example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="linkedin">LinkedIn Profile</label>
+                        <input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/username">
+                    </div>
+                </div>
+
+                <!-- Preferences -->
+                <div class="form-section">
+                    <h3>⚙️ Preferences</h3>
+                    
+                    <div class="form-group">
+                        <label>Preferred Contact Method</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="contactMethod" value="email"> Email</label>
+                            <label><input type="radio" name="contactMethod" value="phone"> Phone</label>
+                            <label><input type="radio" name="contactMethod" value="linkedin"> LinkedIn</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Interests (select all that apply)</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="interests" value="ai"> Artificial Intelligence</label>
+                            <label><input type="checkbox" name="interests" value="webdev"> Web Development</label>
+                            <label><input type="checkbox" name="interests" value="mobile"> Mobile Apps</label>
+                            <label><input type="checkbox" name="interests" value="cloud"> Cloud Computing</label>
+                            <label><input type="checkbox" name="interests" value="security"> Security</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newsletter">Subscribe to Newsletter?</label>
+                        <select id="newsletter" name="newsletter">
+                            <option value="">Please select...</option>
+                            <option value="yes">Yes, send me updates</option>
+                            <option value="no">No, thanks</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Additional Information -->
+                <div class="form-section">
+                    <h3>💬 Additional Information</h3>
+                    
+                    <div class="form-group">
+                        <label for="bio">Short Bio (tell us about yourself)</label>
+                        <textarea id="bio" name="bio" placeholder="I'm a passionate developer who loves building innovative solutions..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="comments">Comments or Questions</label>
+                        <textarea id="comments" name="comments" placeholder="Any additional comments or questions?"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="referral">How did you hear about us?</label>
+                        <select id="referral" name="referral">
+                            <option value="">Please select...</option>
+                            <option value="search">Search Engine</option>
+                            <option value="social">Social Media</option>
+                            <option value="friend">Friend/Colleague</option>
+                            <option value="ad">Advertisement</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div style="margin-top: 2rem; text-align: center;">
+                    <button type="submit">Submit (Demo Only)</button>
+                    <button type="reset" class="reset-button">Clear Form</button>
+                </div>
+            </form>
+
+            <div class="success-box" style="margin-top: 2rem;">
+                <h3>✨ Pro Tips for Testing:</h3>
+                <ul>
+                    <li><strong>Single Field:</strong> Right-click any field → "AutoFill this field"</li>
+                    <li><strong>Whole Form:</strong> Right-click anywhere → "Fill entire form" (faster & better context!)</li>
+                    <li><strong>Required Fields:</strong> Fields marked with * are automatically filled</li>
+                    <li><strong>Context-Aware:</strong> Notice how the AI understands field relationships (e.g., city matches state)</li>
+                    <li><strong>Experiment:</strong> Try different settings (model, temperature) in the extension popup</li>
+                </ul>
+            </div>
+
+            <div class="warning-box">
+                <h3>⚠️ Remember:</h3>
+                <ul>
+                    <li>This is a <strong>demo form</strong> - no data is saved or sent anywhere</li>
+                    <li>The "Submit" button does nothing (it's just for testing)</li>
+                    <li>You need to have <strong>Formageddon installed</strong> and <strong>API key configured</strong></li>
+                    <li>Check the <a href="how-to.html">How-To Guide</a> if you need help setting up</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <footer class="footer">
+            <p>&copy; 2025 Formageddon by <a href="https://github.com/metinet-de" target="_blank">metinet-de</a></p>
+            <p>Need help? <a href="how-to.html">Read the Guide</a> | <a href="mailto:info@metinet.de">Contact Support</a></p>
+        </footer>
+    </div>
+
+    <script>
+        // Prevent actual form submission
+        document.getElementById('demoForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('✨ Demo Form Submitted!\n\n(In reality, no data is sent anywhere. This is just for testing Formageddon.)\n\nThe form data would be:\n' + JSON.stringify(new FormData(this), null, 2));
+            return false;
+        });
+
+        // Reset confirmation
+        document.querySelector('button[type="reset"]').addEventListener('click', function(e) {
+            if (!confirm('Clear all fields?')) {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>

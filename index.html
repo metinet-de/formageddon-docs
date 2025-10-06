@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Privacy Policy for Formageddon - AI-powered form autofill Chrome Extension">
+    <title>Formageddon - Privacy Policy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #4a90e2;
+            --secondary-color: #2c3e50;
+            --text-color: #333;
+            --bg-color: #f8f9fa;
+            --white: #ffffff;
+            --border-color: #e1e4e8;
+            --code-bg: #f6f8fa;
+            --link-color: #0366d6;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .nav {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .nav a {
+            color: var(--link-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav a:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        .content {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 3rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        h2:first-child {
+            margin-top: 0;
+        }
+
+        h3 {
+            color: var(--secondary-color);
+            font-size: 1.3rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        ul, ol {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+
+        .info-box {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+
+        .success-box {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+
+        code {
+            background: var(--code-bg);
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        .meta {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            padding: 1rem;
+            background: var(--code-bg);
+            border-radius: 4px;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .meta strong {
+            color: var(--secondary-color);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: #6c757d;
+            border-top: 1px solid var(--border-color);
+            margin-top: 3rem;
+        }
+
+        .footer a {
+            color: var(--link-color);
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .content {
+                padding: 1.5rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .nav ul {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+        }
+
+        .toc {
+            background: var(--code-bg);
+            border-radius: 4px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .toc h3 {
+            margin-top: 0;
+            margin-bottom: 1rem;
+        }
+
+        .toc ul {
+            margin-left: 1rem;
+        }
+
+        .toc a {
+            color: var(--link-color);
+            text-decoration: none;
+        }
+
+        .toc a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>🚀 Formageddon</h1>
+        <p>AI-Powered Form Autofill Chrome Extension</p>
+    </header>
+
+    <div class="container">
+        <nav class="nav">
+            <ul>
+                <li><a href="index.html">Privacy Policy</a></li>
+                <li><a href="how-to.html">How to Use</a></li>
+                <li><a href="test.html">Test Form</a></li>
+                <li><a href="https://github.com/metinet-de/formageddon">GitHub Repository</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <div class="meta">
+                <div><strong>Last Updated:</strong> October 6, 2025</div>
+                <div><strong>Effective Date:</strong> October 6, 2025</div>
+            </div>
+
+            <h2 id="privacy-policy">Privacy Policy</h2>
+
+            <div class="info-box">
+                <p><strong>📋 Quick Summary:</strong></p>
+                <ul>
+                    <li>✅ We do NOT collect or store your data on our servers</li>
+                    <li>✅ Your API key is stored locally in your browser (encrypted)</li>
+                    <li>✅ Form data is sent to OpenAI when you use autofill</li>
+                    <li>✅ We do NOT track you, sell data, or use analytics</li>
+                    <li>✅ You control your data and can delete it anytime</li>
+                </ul>
+            </div>
+
+            <h2>Introduction</h2>
+            <p>Formageddon ("we", "our", or "the extension") is a Chrome browser extension that helps users autofill web forms using AI-generated, context-aware text powered by OpenAI's GPT models. This Privacy Policy explains what information we collect, how we use it, and your rights regarding your data.</p>
+            <p><strong>By installing and using Formageddon, you agree to this Privacy Policy.</strong></p>
+
+            <h2 id="information-collected">1. Information We Collect</h2>
+
+            <h3>1.1 Information You Provide</h3>
+            <p><strong>OpenAI API Key:</strong></p>
+            <ul>
+                <li>You must provide your own OpenAI API key to use this extension</li>
+                <li>The API key is stored locally in your browser using Chrome's secure storage (<code>chrome.storage.sync</code>)</li>
+                <li>The API key is encrypted by Chrome and synced across your devices (if Chrome sync is enabled)</li>
+                <li>We do NOT have access to your API key</li>
+                <li>We do NOT transmit your API key to any server we control</li>
+            </ul>
+
+            <p><strong>Extension Settings:</strong></p>
+            <ul>
+                <li>Model selection (e.g., GPT-4o, GPT-4, etc.)</li>
+                <li>Temperature and max tokens settings</li>
+                <li>User preferences (e.g., "Ignore existing input")</li>
+                <li>These settings are stored locally in Chrome's storage</li>
+            </ul>
+
+            <h3>1.2 Information Automatically Collected</h3>
+            <p><strong>Form Data:</strong></p>
+            <ul>
+                <li>When you use the autofill feature, the extension analyzes form fields on the current webpage</li>
+                <li>This includes: field labels, placeholders, attributes, form structure, values already entered, field types</li>
+                <li><strong>This data is sent to OpenAI's API</strong> to generate contextually appropriate content</li>
+                <li>We do NOT store, log, or transmit this data to any server we control</li>
+            </ul>
+
+            <div class="highlight-box">
+                <p><strong>⚠️ Important:</strong> The extension does NOT collect analytics, telemetry, or usage statistics. We do NOT track which websites you visit or monitor how often you use the extension.</p>
+            </div>
+
+            <h2 id="how-we-use">2. How We Use Your Information</h2>
+
+            <h3>2.1 API Key</h3>
+            <p>Your OpenAI API key is used exclusively to:</p>
+            <ul>
+                <li>Authenticate requests to OpenAI's API</li>
+                <li>Generate contextually appropriate text for form fields</li>
+                <li>The API key is sent directly from your browser to OpenAI's servers</li>
+                <li>We never receive, store, or log your API key on our servers</li>
+            </ul>
+
+            <h3>2.2 Form Data</h3>
+            <p>Form data collected from web pages is used to:</p>
+            <ul>
+                <li>Understand the context of form fields</li>
+                <li>Generate appropriate and relevant content</li>
+                <li>Improve the accuracy of AI-generated suggestions</li>
+            </ul>
+
+            <div class="highlight-box">
+                <p><strong>⚠️ Important:</strong> Form data is sent to OpenAI's API for processing. Please refer to <a href="https://openai.com/privacy/" target="_blank">OpenAI's Privacy Policy</a> for information on how OpenAI handles this data.</p>
+            </div>
+
+            <h2 id="data-sharing">3. Data Sharing and Third Parties</h2>
+
+            <h3>3.1 OpenAI</h3>
+            <p><strong>What is shared:</strong></p>
+            <ul>
+                <li>Form context (field labels, placeholders, form structure, surrounding text)</li>
+                <li>Your OpenAI API key (for authentication)</li>
+            </ul>
+
+            <p><strong>Why:</strong> To generate contextually appropriate text for form fields</p>
+
+            <p><strong>How:</strong> Data is sent directly from your browser to OpenAI's servers via HTTPS</p>
+
+            <div class="info-box">
+                <p><strong>📝 Note:</strong> OpenAI may log API requests for security, debugging, and service improvement. You are responsible for understanding and accepting <a href="https://openai.com/privacy/" target="_blank">OpenAI's Privacy Policy</a> and <a href="https://openai.com/terms/" target="_blank">Terms of Service</a>.</p>
+            </div>
+
+            <h3>3.2 No Other Third Parties</h3>
+            <div class="success-box">
+                <p><strong>✅ We do NOT:</strong></p>
+                <ul>
+                    <li>Share your data with advertisers</li>
+                    <li>Sell your data to anyone</li>
+                    <li>Send your data to any analytics services</li>
+                    <li>Track your browsing activity</li>
+                    <li>Use your data for any purpose other than providing the autofill functionality</li>
+                </ul>
+            </div>
+
+            <h2 id="security">4. Data Storage and Security</h2>
+
+            <h3>4.1 Local Storage</h3>
+            <ul>
+                <li>All data (API key, settings) is stored locally in your browser</li>
+                <li>Chrome's <code>storage.sync</code> API is used, which encrypts data at rest</li>
+                <li>If Chrome sync is enabled, settings are synced across your devices securely</li>
+            </ul>
+
+            <h3>4.2 Security Measures</h3>
+            <p><strong>We implement the following security measures:</strong></p>
+            <ul>
+                <li>HTTPS for all API communications</li>
+                <li>No plaintext storage of sensitive data (Chrome handles encryption)</li>
+                <li>No server-side data storage (all data stays in your browser)</li>
+                <li>Input validation and sanitization to prevent XSS attacks</li>
+                <li>Content Security Policy (CSP) to prevent code injection</li>
+            </ul>
+
+            <p><strong>Your Responsibility:</strong></p>
+            <ul>
+                <li>Keep your OpenAI API key secure</li>
+                <li>Do not share your API key with others</li>
+                <li>Regularly rotate your API key if you suspect compromise</li>
+                <li>Monitor your OpenAI API usage for unauthorized access</li>
+            </ul>
+
+            <h3>4.3 Data Retention</h3>
+            <ul>
+                <li><strong>API Key and Settings:</strong> Stored until you uninstall the extension or manually delete them</li>
+                <li><strong>Form Data:</strong> NOT stored; only sent to OpenAI's API in real-time</li>
+                <li><strong>No logs or history:</strong> We do not keep any history of generated content or forms you've filled</li>
+            </ul>
+
+            <h2 id="your-rights">5. Your Rights and Choices</h2>
+
+            <h3>5.1 Access and Control</h3>
+            <p><strong>You can:</strong></p>
+            <ul>
+                <li>View your stored API key and settings at any time (via the extension popup)</li>
+                <li>Modify or delete your API key and settings</li>
+                <li>Uninstall the extension to remove all stored data from your browser</li>
+            </ul>
+
+            <h3>5.2 Data Deletion</h3>
+            <p><strong>To delete your data:</strong></p>
+            <ol>
+                <li>Open the extension popup</li>
+                <li>Clear your API key</li>
+                <li>Uninstall the extension</li>
+                <li>This will remove all data stored by the extension from your browser</li>
+            </ol>
+
+            <div class="info-box">
+                <p><strong>📝 Note:</strong> Data already sent to OpenAI is governed by OpenAI's data retention policies. Contact OpenAI directly for data deletion requests related to API usage.</p>
+            </div>
+
+            <h2 id="contact">6. Contact Us</h2>
+            <p>If you have questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact us:</p>
+
+            <div class="info-box">
+                <p><strong>📧 Email:</strong> <a href="mailto:info@metinet.de">info@metinet.de</a></p>
+                <p><strong>🐛 GitHub Issues:</strong> <a href="https://github.com/metinet-de/formageddon/issues" target="_blank">github.com/metinet-de/formageddon/issues</a></p>
+                <p><strong>⏱️ Response Time:</strong> We will respond within 30 days</p>
+            </div>
+
+            <h2>7. International Users</h2>
+            <p>This extension is available worldwide. By using Formageddon:</p>
+            <ul>
+                <li>Your API key and settings are stored locally in your browser</li>
+                <li>Form data is sent to OpenAI's servers, which may be located in different countries</li>
+                <li>Data transfers to OpenAI are governed by OpenAI's privacy policy</li>
+            </ul>
+
+            <p>If you are located in the European Economic Area (EEA), Switzerland, or the UK, please note that OpenAI's data processing practices are subject to their GDPR compliance measures.</p>
+
+            <h2>8. Changes to This Privacy Policy</h2>
+            <p>We may update this Privacy Policy from time to time to reflect changes in our practices, applicable laws, or new features.</p>
+
+            <p><strong>When we update this policy:</strong></p>
+            <ul>
+                <li>The "Last Updated" date at the top will be revised</li>
+                <li>We will notify you of significant changes (via extension update notes or other means)</li>
+                <li>Your continued use of the extension after changes constitutes acceptance of the updated policy</li>
+            </ul>
+
+            <h2>9. Legal Rights (GDPR & CCPA)</h2>
+
+            <h3>California Residents (CCPA)</h3>
+            <p>If you are a California resident, you have the right to:</p>
+            <ul>
+                <li>Know what personal information we collect (see Section 1)</li>
+                <li>Request deletion of your personal information (see Section 5)</li>
+                <li>Opt-out of the sale of personal information (<strong>we do NOT sell your data</strong>)</li>
+            </ul>
+
+            <h3>European Residents (GDPR)</h3>
+            <p>If you are located in the EEA, Switzerland, or the UK, you have the following rights:</p>
+            <ul>
+                <li><strong>Right to Access:</strong> Request information about data we process</li>
+                <li><strong>Right to Rectification:</strong> Correct inaccurate data</li>
+                <li><strong>Right to Erasure:</strong> Delete your data</li>
+                <li><strong>Right to Restriction:</strong> Limit how we use your data</li>
+                <li><strong>Right to Portability:</strong> Receive your data in a structured format</li>
+                <li><strong>Right to Object:</strong> Object to data processing</li>
+            </ul>
+
+            <div class="info-box">
+                <p><strong>📝 Note:</strong> Since we do NOT collect or store your data on our servers, most GDPR requests will involve deleting data from your local browser storage (which you can do yourself) or contacting OpenAI regarding data sent to their API.</p>
+            </div>
+
+            <h2>10. Acceptance of This Policy</h2>
+            <p>By using Formageddon, you acknowledge that you have read and understood this Privacy Policy and agree to its terms.</p>
+            <p><strong>If you do not agree with this Privacy Policy, please do not use the extension.</strong></p>
+
+            <div class="success-box">
+                <h3>Summary - In Plain Language</h3>
+                <ol>
+                    <li><strong>We do NOT collect or store your personal data</strong> on our servers</li>
+                    <li><strong>Your API key and settings</strong> are stored locally in your browser (encrypted by Chrome)</li>
+                    <li><strong>Form data is sent to OpenAI</strong> when you use the autofill feature (governed by OpenAI's privacy policy)</li>
+                    <li><strong>We do NOT track you, sell your data, or use analytics</strong></li>
+                    <li><strong>You control your data</strong> and can delete it anytime by uninstalling the extension</li>
+                    <li><strong>You are responsible</strong> for understanding OpenAI's data policies when using their API</li>
+                </ol>
+            </div>
+
+            <h2>External Links</h2>
+            <ul>
+                <li><strong>OpenAI Privacy Policy:</strong> <a href="https://openai.com/privacy/" target="_blank">openai.com/privacy/</a></li>
+                <li><strong>OpenAI Terms of Service:</strong> <a href="https://openai.com/terms/" target="_blank">openai.com/terms/</a></li>
+                <li><strong>Chrome Web Store:</strong> <a href="https://chrome.google.com/webstore" target="_blank">chrome.google.com/webstore</a></li>
+            </ul>
+        </div>
+
+        <footer class="footer">
+            <p>&copy; 2025 Formageddon by <a href="https://github.com/metinet-de" target="_blank">metinet-de</a></p>
+            <p>Questions? Contact us at <a href="mailto:info@metinet.de">info@metinet.de</a></p>
+        </footer>
+    </div>
+</body>
+</html>
